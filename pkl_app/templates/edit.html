@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-header">
+        Edit Logbook
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <label>Hari</label>
+
+            <input type="text"
+                   name="hari"
+                   value="{{ detail.hari }}"
+                   required>
+
+
+            <label>Kegiatan</label>
+
+            <textarea name="deskripsi"
+                      rows="4"
+                      required>{{ detail.deskripsi }}</textarea>
+
+
+            <label>Status</label>
+
+            <select name="status">
+
+                <option value="Not Approve"
+                {% if detail.status == "Not Approve" %}
+                selected
+                {% endif %}
+                >
+                    Not Approve
+                </option>
+
+                <option value="Approve"
+                {% if detail.status == "Approve" %}
+                selected
+                {% endif %}
+                >
+                    Approve
+                </option>
+
+            </select>
+
+
+            <button class="btn btn-primary">
+                Update
+            </button>
+
+            <a href="{{ url_for('index') }}"
+               class="btn btn-secondary">
+                Batal
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

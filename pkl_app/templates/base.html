@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Logbook PKL</title>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo_buku.png') }}">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ================= TITLE ================= -->
+    <h1 class="page-title fw-bold">
+        LOG BOOK BIMBINGAN PKL
+           </h1>
+
+    <!-- ================= INFO PKL ================= -->
+    <div class="card">
+
+        <table class="info-table">
+            <tr>
+                <td class="label">Nama Perusahaan / Industri</td>
+                <td>CV. NAGABENDU TECHNOLOGIES</td>
+            </tr>
+
+            <tr>
+                <td class="label">Alamat</td>
+                <td>
+                    Jl. Suryalaya IV No.31, Cijagra, Kec. Lengkong,
+                    Kota Bandung, Jawa Barat 40265
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">Judul PKL</td>
+                <td>
+                    Pengembangan Sistem Manajemen Data Wilayah Indonesia
+                    Berbasis Web Menggunakan PHP 7 dan MySQL
+                </td>
+            </tr>
+
+            <tr>
+                <td class="label">Nama Pembimbing</td>
+                <td>Abdurrahman Hakim, S.Kom, M.Kom</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!-- ================= LOGBOOK TABLE ================= -->
+    <div class="card">
+
+        <div class="card-header">
+            Data Kegiatan Harian
+        </div>
+
+        {% if details %}
+
+        <div class="table-wrapper">
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Hari</th>
+                        <th>Kegiatan</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for d in details %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ d.hari }}</td>
+                        <td>{{ d.deskripsi }}</td>
+
+                        <td>
+                            {% if d.status == "Approved" %}
+                                <span class="badge approved">Approved</span>
+                            {% else %}
+                                <span class="badge pending">Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="{{ url_for('approve', id=d.id) }}" class="btn btn-success">
+                                ✔
+                            </a>
+
+                            <a href="{{ url_for('hapus', id=d.id) }}" class="btn btn-danger">
+                                ✖
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            Belum ada data logbook.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- FLOATING BUTTON -->
+<a href="{{ url_for('tambah') }}" class="fab">+</a>
+
+</body>
+</html>

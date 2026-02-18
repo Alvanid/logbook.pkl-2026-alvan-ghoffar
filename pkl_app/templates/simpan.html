@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card success-card">
+
+    <div class="card-header success-header">
+        <i class='bx bx-check-circle'></i>
+        Data Berhasil Disimpan
+    </div>
+
+    <div class="card-body">
+
+        <div class="success-content">
+
+            <p class="success-text">
+                Logbook berhasil ditambahkan ke sistem.
+            </p>
+
+            <div class="success-detail">
+
+                <div class="detail-item">
+                    <span class="label">Hari</span>
+                    <span class="value">{{ logbook.hari }}</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="label">Tanggal</span>
+                    <span class="value">{{ logbook.tanggal }}</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="label">Kegiatan</span>
+                    <span class="value">{{ logbook.deskripsi }}</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="label">Status</span>
+                    <span class="value status-waiting">
+                        Menunggu Persetujuan
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="success-actions">
+
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <i class='bx bx-list-ul'></i>
+                    Lihat Logbook
+                </a>
+
+                <a href="{{ url_for('tambah') }}" class="btn btn-success">
+                    <i class='bx bx-plus'></i>
+                    Tambah Lagi
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

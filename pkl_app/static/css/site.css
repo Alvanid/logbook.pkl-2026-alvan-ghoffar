@@ -1,0 +1,134 @@
+/* ================= GLOBAL ================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* ================= CARD ================= */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.card-header {
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+/* ================= INFO TABLE ================= */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.info-table .label {
+    width: 250px;
+    font-weight: 600;
+    padding: 8px 0;
+}
+
+/* ================= DATA TABLE ================= */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 12px;
+    background: #f0f2f5;
+}
+
+.data-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table tr:hover {
+    background: #fafafa;
+}
+
+/* ================= BADGE ================= */
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.badge.approved {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge.pending {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.btn-success {
+    background: #16a34a;
+    color: white;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: white;
+}
+
+/* ================= FLOATING BUTTON ================= */
+.fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: #2563eb;
+    color: white;
+    font-size: 30px;
+    text-align: center;
+    line-height: 60px;
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.fab:hover {
+    background: #1d4ed8;
+    transform: scale(1.1);
+}
+
+/* ================= EMPTY STATE ================= */
+.empty {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
